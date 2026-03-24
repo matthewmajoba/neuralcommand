@@ -5,12 +5,15 @@
 :root {
   --background: #000a00;
   --foreground: #00ff41;
+  --alert: #ff3131;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New";
+  /* Global CRT Screen Effect Base */
+  text-shadow: 0 0 3px rgba(0, 255, 65, 0.4);
 }
 
 /* Scrollbar styling for terminal feel */
@@ -26,4 +29,47 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 255, 65, 0.8);
+}
+
+/* Animation Utilities */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+  25%, 75% { opacity: 0.95; }
+}
+
+.crt-flicker {
+  animation: flicker 4s infinite linear;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline-overlay {
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.25) 51%);
+  background-size: 100% 4px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.2;
+}
+
+.scanline-bar {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 255, 65, 0.1) 50%, rgba(0, 255, 65, 0.1));
+  background-size: 100% 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  pointer-events: none;
+  z-index: 51;
+  animation: scanline 8s linear infinite;
+  opacity: 0.3;
 }
